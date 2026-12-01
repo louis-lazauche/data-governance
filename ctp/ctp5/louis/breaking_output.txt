@@ -1,0 +1,103 @@
+$ datacontract breaking payments.yaml payments_contract_v2_PROPOSED.yaml
+Perspective: consumer
+Summary
+[ 2 Error ]  [ 10 Info ]
+┌──────────┬─────────┬───────────────────────────────────────────────┐
+│ Severity │ Change  │ Field                                         │
+├──────────┼─────────┼───────────────────────────────────────────────┤
+│ INFO     │ Updated │ description                                   │
+│ ERROR    │ Removed │ schema.payments.properties.amount             │
+│ INFO     │ Added   │ schema.payments.properties.amount_cents       │
+│ INFO     │ Updated │ schema.payments.properties.card_last4         │
+│ INFO     │ Updated │ schema.payments.properties.method             │
+│ INFO     │ Removed │ schema.payments.properties.method.quality.[0] │
+│ INFO     │ Updated │ schema.payments.properties.order_id           │
+│ INFO     │ Updated │ schema.payments.properties.payment_id         │
+│ INFO     │ Updated │ schema.payments.properties.status             │
+│ ERROR    │ Removed │ schema.payments.quality.[1]                   │
+│ INFO     │ Updated │ team                                          │
+│ INFO     │ Updated │ version                                       │
+└──────────┴─────────┴───────────────────────────────────────────────┘
+
+  ERROR detail: loosens | Removed property amount 
+  ERROR detail: loosens | Removed quality rule at 
+exit code: 1
+
+$ datacontract breaking payments.yaml payments_contract_v1_1_nonbreaking.yaml
+Perspective: consumer
+Summary
+[ 1 Error ]  [ 13 Info ]
+┌──────────┬─────────┬───────────────────────────────────────────────┐
+│ Severity │ Change  │ Field                                         │
+├──────────┼─────────┼───────────────────────────────────────────────┤
+│ INFO     │ Updated │ description                                   │
+│ INFO     │ Updated │ schema.payments.properties.amount             │
+│ INFO     │ Updated │ schema.payments.properties.amount.quality.[0] │
+│ INFO     │ Updated │ schema.payments.properties.amount.quality.[1] │
+│ INFO     │ Updated │ schema.payments.properties.card_last4         │
+│ INFO     │ Updated │ schema.payments.properties.method             │
+│ INFO     │ Removed │ schema.payments.properties.method.quality.[0] │
+│ INFO     │ Updated │ schema.payments.properties.order_id           │
+│ INFO     │ Added   │ schema.payments.properties.payment_channel    │
+│ INFO     │ Updated │ schema.payments.properties.payment_id         │
+│ INFO     │ Updated │ schema.payments.properties.status             │
+│ ERROR    │ Removed │ schema.payments.quality.[1]                   │
+│ INFO     │ Updated │ team                                          │
+│ INFO     │ Updated │ version                                       │
+└──────────┴─────────┴───────────────────────────────────────────────┘
+
+  ERROR detail: loosens | Removed quality rule at 
+exit code: 1
+
+$ datacontract breaking payments_contract_v1_1_nonbreaking.yaml payments_contract_v2_PROPOSED.yaml
+Perspective: consumer
+Summary
+[ 2 Error ]  [ 1 Info ]
+┌──────────┬─────────┬────────────────────────────────────────────┐
+│ Severity │ Change  │ Field                                      │
+├──────────┼─────────┼────────────────────────────────────────────┤
+│ ERROR    │ Removed │ schema.payments.properties.amount          │
+│ INFO     │ Added   │ schema.payments.properties.amount_cents    │
+│ ERROR    │ Removed │ schema.payments.properties.payment_channel │
+└──────────┴─────────┴────────────────────────────────────────────┘
+
+  ERROR detail: loosens | Removed property 
+  ERROR detail: loosens | Removed property amount 
+exit code: 1
+
+$ datacontract breaking payments.yaml payments_v1_1_0.yaml
+Perspective: consumer
+Summary
+[ 4 Info ]
+┌──────────┬─────────┬─────────────────────────────────────────┐
+│ Severity │ Change  │ Field                                   │
+├──────────┼─────────┼─────────────────────────────────────────┤
+│ INFO     │ Updated │ schema.payments.properties.amount       │
+│ INFO     │ Added   │ schema.payments.properties.amount_cents │
+│ INFO     │ Added   │ servers.sample_v1_1                     │
+│ INFO     │ Updated │ version                                 │
+└──────────┴─────────┴─────────────────────────────────────────┘
+
+exit code: 0
+
+$ datacontract breaking payments_v1_1_0.yaml payments_v2_0_0.yaml
+Perspective: consumer
+Summary
+[ 1 Error ]  [ 2 Warning ]  [ 6 Info ]
+┌──────────┬─────────┬─────────────────────────────────────────────────────┐
+│ Severity │ Change  │ Field                                               │
+├──────────┼─────────┼─────────────────────────────────────────────────────┤
+│ INFO     │ Updated │ description                                         │
+│ ERROR    │ Removed │ schema.payments.properties.amount                   │
+│ WARNING  │ Updated │ schema.payments.properties.amount_cents             │
+│ WARNING  │ Updated │ schema.payments.properties.amount_cents.quality.[0] │
+│ INFO     │ Added   │ schema.payments.properties.amount_cents.quality.[1] │
+│ INFO     │ Removed │ servers.sample_v1_1                                 │
+│ INFO     │ Added   │ servers.sample_v2                                   │
+│ INFO     │ Updated │ status                                              │
+│ INFO     │ Updated │ version                                             │
+└──────────┴─────────┴─────────────────────────────────────────────────────┘
+
+  ERROR detail: loosens | Removed property amount 
+exit code: 1
+

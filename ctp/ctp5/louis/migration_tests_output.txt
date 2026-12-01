@@ -1,0 +1,12 @@
+$ datacontract test --server sample_v1_1 payments_v1_1_0.yaml
+🟢 Data contract is valid. Ran 24 checks. Took 2.835649 seconds.
+exit code: 0
+
+$ datacontract test --server sample_v2 payments_v2_0_0.yaml
+🟢 Data contract is valid. Ran 22 checks. Took 1.871649 seconds.
+
+$ datacontract test --server history payments_v2_0_0.yaml   (old euro data must fail v2)
+🔴 Data contract is invalid, found the following errors:
+1) amount_cents Check that field 'amount_cents' is present: Required column 
+2) amount_cents Check that field amount_cents has no missing values: Actual 
+3) amount_cents Average payment in the historical range 50-500 EUR = 

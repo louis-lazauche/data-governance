@@ -1,0 +1,45 @@
+Testing payments.yaml
+Server: history (type=local, format=csv, 
+path=../shopfast-kit/data/payments.csv)
+┌────────┬───────────────────────────────────────────┬──────────────┬─────────┐
+│ Result │ Check                                     │ Field        │ Details │
+├────────┼───────────────────────────────────────────┼──────────────┼─────────┤
+│ passed │ Check that model payments has row_count > │              │         │
+│        │ 100                                       │              │         │
+│ passed │ payment_id is unique (primary key)        │              │         │
+│ passed │ Check that field 'amount' is present      │ amount       │         │
+│ passed │ Check that field amount has no missing    │ amount       │         │
+│        │ values                                    │              │         │
+│ passed │ No single payment above 2,000 EUR or <= 0 │ amount       │         │
+│        │ (a value in cents is 100x too big)        │              │         │
+│ passed │ Average payment stays in the historical   │ amount       │         │
+│        │ range 50-500 EUR (history ~236 EUR; cents │              │         │
+│        │ ~18,900)                                  │              │         │
+│ passed │ Check that field 'card_last4' is present  │ card_last4   │         │
+│ passed │ Check that field 'currency' is present    │ currency     │         │
+│ passed │ Check that field currency has no missing  │ currency     │         │
+│        │ values                                    │              │         │
+│ passed │ Check that field currency has             │ currency     │         │
+│        │ invalid_count = 0                         │              │         │
+│ passed │ Check that field 'method' is present      │ method       │         │
+│ passed │ Check that field method has no missing    │ method       │         │
+│        │ values                                    │              │         │
+│ passed │ Check that field method has invalid_count │ method       │         │
+│        │ = 0                                       │              │         │
+│ passed │ Check that field 'order_id' is present    │ order_id     │         │
+│ passed │ Check that field order_id has no missing  │ order_id     │         │
+│        │ values                                    │              │         │
+│ passed │ Check that field 'payment_date' is        │ payment_date │         │
+│        │ present                                   │              │         │
+│ passed │ Check that field payment_date has no      │ payment_date │         │
+│        │ missing values                            │              │         │
+│ passed │ Check that field 'payment_id' is present  │ payment_id   │         │
+│ passed │ Check that field payment_id has no        │ payment_id   │         │
+│        │ missing values                            │              │         │
+│ passed │ Check that field 'status' is present      │ status       │         │
+│ passed │ Check that field status has no missing    │ status       │         │
+│        │ values                                    │              │         │
+│ passed │ Check that field status has invalid_count │ status       │         │
+│        │ = 0                                       │              │         │
+└────────┴───────────────────────────────────────────┴──────────────┴─────────┘
+🟢 Data contract is valid. Ran 22 checks. Took 1.682507 seconds.

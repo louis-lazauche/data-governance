@@ -1,0 +1,70 @@
+Testing payments.yaml
+Server: batch_2 (type=local, format=csv, path=payments_batch_2.csv)
+┌────────┬──────────────────────────┬──────────────┬──────────────────────────┐
+│ Result │ Check                    │ Field        │ Details                  │
+├────────┼──────────────────────────┼──────────────┼──────────────────────────┤
+│ failed │ No single payment above  │ amount       │ Actual                   │
+│        │ 2,000 EUR or <= 0 (a     │              │ custom_sql(amount) was   │
+│        │ value in cents is 100x   │              │ 587, expected = 0        │
+│        │ too big)                 │              │                          │
+│ failed │ Average payment stays in │ amount       │ Actual                   │
+│        │ the historical range     │              │ custom_sql(amount) was   │
+│        │ 50-500 EUR (history ~236 │              │ 18922.693333333333,      │
+│        │ EUR; cents ~18,900)      │              │ expected between 50 and  │
+│        │                          │              │ 500                      │
+│ passed │ Check that model         │              │                          │
+│        │ payments has row_count > │              │                          │
+│        │ 100                      │              │                          │
+│ passed │ payment_id is unique     │              │                          │
+│        │ (primary key)            │              │                          │
+│ passed │ Check that field         │ amount       │                          │
+│        │ 'amount' is present      │              │                          │
+│ passed │ Check that field amount  │ amount       │                          │
+│        │ has no missing values    │              │                          │
+│ passed │ Check that field         │ card_last4   │                          │
+│        │ 'card_last4' is present  │              │                          │
+│ passed │ Check that field         │ currency     │                          │
+│        │ 'currency' is present    │              │                          │
+│ passed │ Check that field         │ currency     │                          │
+│        │ currency has no missing  │              │                          │
+│        │ values                   │              │                          │
+│ passed │ Check that field         │ currency     │                          │
+│        │ currency has             │              │                          │
+│        │ invalid_count = 0        │              │                          │
+│ passed │ Check that field         │ method       │                          │
+│        │ 'method' is present      │              │                          │
+│ passed │ Check that field method  │ method       │                          │
+│        │ has no missing values    │              │                          │
+│ passed │ Check that field method  │ method       │                          │
+│        │ has invalid_count = 0    │              │                          │
+│ passed │ Check that field         │ order_id     │                          │
+│        │ 'order_id' is present    │              │                          │
+│ passed │ Check that field         │ order_id     │                          │
+│        │ order_id has no missing  │              │                          │
+│        │ values                   │              │                          │
+│ passed │ Check that field         │ payment_date │                          │
+│        │ 'payment_date' is        │              │                          │
+│        │ present                  │              │                          │
+│ passed │ Check that field         │ payment_date │                          │
+│        │ payment_date has no      │              │                          │
+│        │ missing values           │              │                          │
+│ passed │ Check that field         │ payment_id   │                          │
+│        │ 'payment_id' is present  │              │                          │
+│ passed │ Check that field         │ payment_id   │                          │
+│        │ payment_id has no        │              │                          │
+│        │ missing values           │              │                          │
+│ passed │ Check that field         │ status       │                          │
+│        │ 'status' is present      │              │                          │
+│ passed │ Check that field status  │ status       │                          │
+│        │ has no missing values    │              │                          │
+│ passed │ Check that field status  │ status       │                          │
+│        │ has invalid_count = 0    │              │                          │
+└────────┴──────────────────────────┴──────────────┴──────────────────────────┘
+🔴 Data contract is invalid, found the following errors:
+1) amount No single payment above 2,000 EUR or <= 0 (a value in cents is 100x 
+too big): Actual custom_sql(amount) was 587, expected = 0
+2) amount Average payment stays in the historical range 50-500 EUR (history 
+~236 EUR; cents ~18,900): Actual custom_sql(amount) was 18922.693333333333, 
+expected between 50 and 500
+See https://cli.datacontract.com/reference/local for local connection, 
+authentication, and type mapping options.
