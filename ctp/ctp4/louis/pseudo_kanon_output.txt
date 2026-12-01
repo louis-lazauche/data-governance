@@ -1,0 +1,11 @@
+Part A - re-identified with a list of 600 emails: plain SHA-256 = 604 / 1185
+Part A - same attack on HMAC-SHA256 (secret key)        = 0 / 1185
+         -> the HMAC is still PSEUDONYMISATION: whoever holds the key (ShopFast) can recompute it.
+
+B0 postal code + birth year + tier                      k=1: 1079 rows ( 91.1%)   k<5: 1185 (100.0%)   groups: 1132
+B1 department + decade + tier                           k=1:  871 rows ( 73.5%)   k<5: 1169 ( 98.6%)   groups: 1011
+B2 country + decade + tier                              k=1:   20 rows (  1.7%)   k<5:  143 ( 12.1%)   groups: 138
+
+B3 suppression of groups with k<5: kept 1042 rows, lost 143 (12.1%)
+   final export: 78 groups, smallest group k = 5
+   written export_k5.csv (aggregated: one row per group with its count)

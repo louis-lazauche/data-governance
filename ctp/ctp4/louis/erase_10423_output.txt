@@ -1,0 +1,40 @@
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+COMMIT
+              check               | count 
+----------------------------------+-------
+ customers still identifiable     |     0
+ analytics.customers identifiable |     0
+ marketing export rows            |     0
+ support tickets (id or text)     |     0
+ card numbers left                |     0
+ PII in erasure_log               |     0
+(6 rows)
+
+  request_id   |            table_name            |  action   | rows_affected |  executed_by   |     executed_at     
+---------------+----------------------------------+-----------+---------------+----------------+---------------------
+ DSAR-2026-014 | governance.marketing_suppression | SUPPRESS  |             1 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | raw.marketing_campaign_export    | DELETE    |             1 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | raw.support_tickets              | DELETE    |             2 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | raw.payments                     | ANONYMISE |             9 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | raw.orders                       | KEEP      |             9 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | raw.order_items                  | KEEP      |            15 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | raw.customers                    | ANONYMISE |             2 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | analytics.customers              | ANONYMISE |             2 | shopfast_admin | 2026-12-01 13:15:26
+ DSAR-2026-014 | analytics.orders                 | KEEP      |             9 | shopfast_admin | 2026-12-01 13:15:26
+(9 rows)
+

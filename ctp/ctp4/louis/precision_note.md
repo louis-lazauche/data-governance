@@ -1,0 +1,5 @@
+# Presidio precision note (20 DATE_TIME + 20 PERSON baseline findings checked by hand — `precision_sample.csv`)
+
+1. **DATE_TIME: 5/20 = 25 % precision.** Only the 5 birth dates in `agent_notes` (`Customer born 1949-05-28`) are real dates of a person; 8 are order numbers (`701180`) and 7 are fragments of phone/IBAN/card numbers (`06 25`, `3000 4397`) that are PII but already caught by the right recognizer. Over the full file: 539 DATE_TIME hits in `message`, almost all noise.
+2. **PERSON: 17/20 = 85 % precision.** The 3 false positives are places read as names: a city (`Sainte Édithnec`), a street (`rue Lopez`) and a postcode + city (`95287 Poirier`) — still personal data (address), but the wrong type. The small spaCy model also *misses* first names used as a signature (`Thanks, Victoire`).
+3. **Tuning:** DATE_TIME removed from `message`, replaced in `agent_notes` by a custom `DATE_OF_BIRTH` pattern (`born YYYY-MM-DD`); 6-digit order numbers filtered; extra recognizers for BE/ES/international phones, signature names and street addresses. Result: 1011 → 578 findings, and a manual check of the redacted file finds no phone, email, IBAN or signature left.

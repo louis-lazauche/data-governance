@@ -1,0 +1,6 @@
+## Presidio re-scan of raw.support_tickets AFTER erasure (exported from the database)
+$ python presidio_scan.py --input tickets_after_erasure.csv --tickets 30421,30422
+No PII found in tickets 30421,30422
+
+$ grep -c -i -E 'camille.rousseau|12 48 93 27|paul bert' tickets_after_erasure.csv
+0
